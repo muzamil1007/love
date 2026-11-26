@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#190d20">
+<title>مفاجأة ليكِ ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+:root{--pink:#ff8fb3;--light:#ffe5ed;--glass:rgba(255,255,255,.085)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Cairo,Tahoma,sans-serif;color:#fff;background:radial-gradient(circle at 15% 15%,#68294d 0,transparent 32%),radial-gradient(circle at 90% 85%,#47204e 0,transparent 30%),linear-gradient(145deg,#160b1c,#301329 55%,#170b1b);overflow-x:hidden}
+main{width:min(92%,680px);margin:0 auto;padding:38px 0 55px;text-align:center}
+.top{font-size:13px;letter-spacing:2px;color:#ffc4d7}
+h1{font-size:clamp(30px,7vw,48px);line-height:1.4;margin:12px 0;color:var(--light)}
+.subtitle{color:#f5dce6;line-height:2;margin:0 auto 22px;max-width:520px}
+.card{padding:clamp(22px,5vw,38px);border:1px solid #ffffff26;border-radius:28px;background:var(--glass);box-shadow:0 24px 70px #0006;backdrop-filter:blur(12px)}
+.big-heart{font-size:66px;display:inline-block;filter:drop-shadow(0 0 18px #ff78a8);animation:beat 1.4s infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+button{font:700 15px Cairo,sans-serif;border:0;border-radius:999px;padding:13px 23px;cursor:pointer;transition:transform .2s,filter .2s}
+button:active{transform:scale(.96)}
+.primary{background:linear-gradient(135deg,#ff9fbd,#ff6f9e);color:#3a1027;box-shadow:0 8px 25px #ff78a844}
+.secondary{background:#ffffff16;color:#ffe8ef;border:1px solid #ffffff30}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.hidden{display:none!important}
+.note{margin-top:22px;padding:18px;border-radius:18px;background:#ffffff0d;border:1px dashed #ff9fbd88;line-height:2;color:#ffedf3;animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.question{margin-top:28px;padding-top:22px;border-top:1px solid #ffffff20}
+.question p{font-weight:700;color:#ffe3ec}
+.answer-area{position:relative;min-height:60px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+#noBtn{position:relative}
+footer{font-size:12px;color:#ffffff70;margin-top:24px}
+.heart-fall{position:fixed;top:-30px;z-index:5;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+.modal{position:fixed;inset:0;background:#100711d9;display:grid;place-items:center;padding:20px;z-index:10}
+.modal-box{width:min(100%,460px);padding:30px 24px;border-radius:24px;background:linear-gradient(145deg,#48203c,#261127);border:1px solid #ffffff30;box-shadow:0 20px 80px #0009;animation:pop .3s}
+.modal-box h2{color:#ffc8d9}
+.modal-box p{line-height:2;color:#fff0f5}
+.close{margin-top:12px}
+#secret{min-height:0}
+.small-hint{font-size:12px;color:#ffffff80;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">رسالة صغيرة… ومفاجآت كتيرة ✨</div>
+  <div class="big-heart">❤️</div>
+  <h1>يا أجمل صدفة في حياتي</h1>
+  <p class="subtitle">عملت ليكِ الصفحة دي عشان تبتسمي… لكن انتبهي، فيها شوية حركات ومفاجآت مخبّية 😏</p>
+
+  <section class="card">
+    <h2>جاهزة للمفاجأة؟</h2>
+    <p class="subtitle">كل زر عنده حكاية… جربي بنفسك 💗</p>
+    <div class="actions">
+      <button class="primary" id="surpriseBtn">اضغطي هنا للمفاجأة 🎁</button>
+      <button class="secondary" id="secretBtn">افتحي السر 🤫</button>
+    </div>
+    <div id="surprise" class="note hidden">يا زولة إنتِ ما عادية! وجودك براهو سبب كفاية يخلي اليوم أحلى. أها… دي أول مفاجأة، ولسه في الباقي ❤️</div>
+    <div id="secret" class="note hidden">السر هو: مهما كانت المسافات أو الظروف، في زول بتجي سيرتك في باله ويبتسم من غير ما يحس. ❤️</div>
+
+    <div class="question">
+      <p>سؤال مهم شديد… بتحبيني؟ 🥹</p>
+      <div class="answer-area" id="answerArea">
+        <button class="primary" id="yesBtn">أكيد ❤️</button>
+        <button class="secondary" id="noBtn">لا 🙈</button>
+      </div>
+      <div id="answer" class="note hidden"></div>
+      <div class="small-hint">جرّبي تضغطي «لا» لو قدرتي 😂</div>
+    </div>
+  </section>
+  <footer>اتعملت مخصوص عشانك… وكل ضغطة فيها محبة 💞</footer>
+</main>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div style="font-size:42px">💌</div>
+    <h2 id="modalTitle">رسالة من القلب</h2>
+    <p>أنا ما محتاج مناسبة عشان أقول ليكِ إنك غالية. بتمنى ضحكتك ما تغيب، وأيامك تكون مليانة راحة وفرح. ولو الصفحة دي قدرت ترسم ابتسامة صغيرة في وشك، فأنا كسبت أحلى حاجة. بحبك ❤️</p>
+    <button class="primary close" id="closeModal">رجوع للمفاجآت</button>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+function reveal(id){$(id).classList.remove('hidden');}
+function hide(id){$(id).classList.add('hidden');}
+function rain(count=24){
+  const symbols=['💗','💕','❤️','💖','✨'];
+  for(let i=0;i<count;i++){
+    const el=document.createElement('span');
+    el.className='heart-fall';
+    el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.fontSize=(16+Math.random()*20)+'px';
+    el.style.animationDuration=(2.8+Math.random()*2.4)+'s';
+    el.style.animationDelay=(Math.random()*.7)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),6000);
+  }
+}
+$('surpriseBtn').addEventListener('click',()=>{reveal('surprise');rain(32);$('surpriseBtn').textContent='المفاجأة ظهرت 😍';});
+$('secretBtn').addEventListener('click',()=>{reveal('secret');rain(16);});
+$('yesBtn').addEventListener('click',()=>{$('answer').textContent='كنت عارف الإجابة دي من البداية! 😂❤️ ربنا يديم المحبة والضحكة.';reveal('answer');rain(45);});
+const no=$('noBtn');
+no.addEventListener('pointerenter',()=>{
+  const area=$('answerArea');
+  const maxX=Math.max(0,area.clientWidth-no.offsetWidth-8);
+  const maxY=22;
+  no.style.position='relative';
+  no.style.transform=`translate(${(Math.random()-.5)*maxX}px, ${(Math.random()-.5)*maxY}px)`;
+});
+no.addEventListener('click',()=>{no.textContent='ما حأصدقك 😜';rain(12);});
+$('secretBtn').addEventListener('dblclick',()=>{$('modal').classList.remove('hidden');});
+$('surpriseBtn').addEventListener('dblclick',()=>{$('modal').classList.remove('hidden');});
+$('closeModal').addEventListener('click',()=>hide('modal'));
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))hide('modal');});
+</script>
+</body>
+</html>
